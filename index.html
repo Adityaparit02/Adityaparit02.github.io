@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aditya Parit — Software Developer</title>
+<meta name="description" content="Aditya Parit — software developer from Kolhapur building production web apps, Python automation and offline AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  — calm, confident, cinematic: a product launch where the product is a person.
+   IDEA   — an opening title sequence: framed portrait opens to full screen, then chapters of work.
+   PICTURE— his own photographs, full-bleed; a working bilingual portal mock; a live RAG pipeline.
+   COLOUR & TYPE — true black / Apple light grey bands, one cool blue accent; Geist throughout.
+   LAYOUT — pinned hero, word-lit statement, alternating dark/light chapters, contact finale. */
+:root{--black:#000;--ink:#f5f5f7;--mute:#86868b;--panel:#161617;--line:#2a2a2d;--light:#f5f5f7;--dark-ink:#1d1d1f;--blue:#2997ff;--blue-d:#0066cc;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--black);color:var(--ink);font:17px/1.55 Geist,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,20px)}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(36px,5.6vw,72px)}
+h3{font-size:clamp(22px,2.2vw,28px);letter-spacing:-.015em}
+.lede{font-size:clamp(19px,1.9vw,24px);line-height:1.4;color:var(--mute);max-width:36em;font-weight:500}
+.lede b{color:var(--ink);font-weight:600}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:50;height:52px;display:flex;align-items:center;background:rgba(0,0,0,.6);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(255,255,255,.08)}
+nav .wrap{display:flex;align-items:center;gap:28px;width:100%}
+nav .me{font-weight:600;color:var(--ink);font-size:15px;margin-right:auto}
+nav .links{display:flex;gap:26px}
+nav .links a{color:#d2d2d7;font-size:13px}nav .links a:hover{color:#fff;text-decoration:none}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--blue-d);color:#fff;font-weight:500;font-size:16px}
+.pill:hover{background:#0077ed;text-decoration:none}
+.pill.ghost{background:transparent;border:1px solid currentColor;color:var(--blue)}
+nav .pill{min-height:30px;padding:0 14px;font-size:13px}
+@media(max-width:720px){nav .links{display:none}}
+
+/* hero */
+.hero{height:230vh;position:relative}
+.hero .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
+.frame{position:absolute;left:50%;top:50%;width:var(--w,40vw);height:var(--h,74vh);transform:translate(-50%,var(--ty,-46%));border-radius:var(--r,28px);overflow:hidden;will-change:width,height}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;transform:scale(var(--s,1.08))}
+.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.75)),rgba(0,0,0,var(--dim,0))}
+.name{position:absolute;left:0;right:0;bottom:6vh;text-align:center;z-index:2;pointer-events:none}
+.name h1{font-size:clamp(56px,13vw,210px);letter-spacing:-.055em;font-weight:800;line-height:.9;opacity:var(--no,1);transform:translateY(var(--ny,0))}
+.name h1 span{display:inline-block;opacity:0;transform:translateY(40px);animation:rise 1.1s cubic-bezier(.2,.7,.1,1) forwards}
+.name h1 span:nth-child(2){animation-delay:.15s}
+@keyframes rise{to{opacity:1;transform:none}}
+.reveal-line{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;z-index:2;opacity:var(--to,0);padding:0 24px}
+.reveal-line p{margin:0 auto;font-size:clamp(28px,4.4vw,60px);font-weight:700;letter-spacing:-.03em;line-height:1.08;max-width:15em;text-wrap:balance}
+.reveal-line small{display:block;margin-top:18px;font-size:clamp(15px,1.4vw,19px);color:#d2d2d7;font-weight:500;letter-spacing:0}
+.cue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--mute);opacity:var(--no,1);z-index:2}
+
+/* statement */
+.statement{padding-top:22vh;padding-bottom:18vh}
+.statement p{font-size:clamp(32px,5vw,64px);font-weight:700;letter-spacing:-.035em;line-height:1.1;margin:0;max-width:16em}
+.statement p span{opacity:.18;transition:opacity .25s linear}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:12vh;border-top:1px solid var(--line);padding-top:32px}
+.facts div{font-size:15px;color:var(--mute)}
+.facts strong{display:block;font-size:clamp(34px,4vw,52px);color:var(--ink);letter-spacing:-.04em;line-height:1;margin-bottom:8px}
+@media(max-width:720px){.facts{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}}
+
+/* light band: portal */
+.light{background:var(--light);color:var(--dark-ink)}
+.light .lede{color:#6e6e73}.light .lede b{color:var(--dark-ink)}
+.band{padding:clamp(80px,12vw,160px) 0}
+.kicker{font-size:clamp(17px,1.6vw,21px);font-weight:600;color:var(--blue-d);margin:0 0 14px}
+.dark .kicker{color:var(--blue)}
+.portal-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:center;margin-top:56px}
+.portal-grid ul{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
+.portal-grid li{padding-left:22px;position:relative;font-size:16px;color:#424245}
+.portal-grid li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--blue-d)}
+.stack-line{margin-top:28px;font-size:14px;color:#6e6e73}
+.browser{background:#fff;border-radius:18px;box-shadow:0 40px 80px -30px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.06);overflow:hidden}
+.bar{display:flex;align-items:center;gap:7px;padding:12px 16px;background:#f0f0f2;border-bottom:1px solid #e3e3e6}
+.bar i{width:11px;height:11px;border-radius:50%;background:#d1d1d6}
+.bar .url{margin-left:12px;flex:1;background:#fff;border-radius:7px;font-size:12px;color:#6e6e73;padding:5px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbody{padding:24px;font-family:Geist,"Noto Sans Devanagari",sans-serif}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.phead h4{margin:0;font-size:18px;letter-spacing:-.01em}
+.seg{display:inline-flex;background:#e8e8ed;border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;font:500 13px Geist,"Noto Sans Devanagari",sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer;color:#1d1d1f;min-height:32px}
+.seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.ticket{margin-top:20px;border:1px solid #e5e5ea;border-radius:14px;padding:18px}
+.ticket .meta{display:flex;justify-content:space-between;font-size:13px;color:#6e6e73;gap:10px;flex-wrap:wrap}
+.ticket p{margin:8px 0 18px;font-weight:600;font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative}
+.steps::before{content:"";position:absolute;top:9px;left:16%;right:16%;height:2px;background:#e5e5ea}
+.steps::after{content:"";position:absolute;top:9px;left:16%;height:2px;background:var(--blue-d);width:var(--prog,34%);transition:width 1.2s cubic-bezier(.3,.7,.2,1)}
+.steps div{text-align:center;font-size:12px;color:#6e6e73;position:relative;z-index:1}
+.steps div::before{content:"";display:block;width:20px;height:20px;border-radius:50%;margin:0 auto 8px;background:#fff;border:2px solid #d1d1d6;transition:.4s .6s}
+.steps div.on::before{background:var(--blue-d);border-color:var(--blue-d)}
+.steps div.on{color:#1d1d1f;font-weight:600}
+.minirow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.minirow span{background:#f5f5f7;border-radius:10px;padding:12px;font-size:13px;font-weight:500}
+.note{font-size:13px;color:#86868b;margin-top:12px;text-align:center}
+@media(max-width:860px){.portal-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* AI chapter */
+.pipe{margin-top:64px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;position:relative}
+.pipe div{background:var(--panel);border-radius:16px;padding:20px 16px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.pipe div b{font-size:16px;font-weight:600}
+.pipe div span{font-size:13px;color:var(--mute)}
+.pipe div::after{content:"";position:absolute;inset:0;border-radius:16px;box-shadow:inset 0 0 0 1px var(--blue);opacity:0;animation:pulse 6s infinite}
+.pipe div:nth-child(2)::after{animation-delay:1s}.pipe div:nth-child(3)::after{animation-delay:2s}.pipe div:nth-child(4)::after{animation-delay:3s}.pipe div:nth-child(5)::after{animation-delay:4s}.pipe div:nth-child(6)::after{animation-delay:5s}
+@keyframes pulse{0%,100%{opacity:0}4%,14%{opacity:1}20%{opacity:0}}
+.pipe-cap{margin-top:14px;font-size:14px;color:var(--mute)}
+@media(max-width:860px){.pipe{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:72px}
+.trio article{border-top:1px solid var(--line);padding-top:24px}
+.trio h3{font-size:22px;margin-bottom:10px}
+.trio p{margin:0;color:var(--mute);font-size:16px}
+.trio .tag{display:block;margin-top:14px;font-size:13px;color:#d2d2d7}
+@media(max-width:860px){.trio{grid-template-columns:minmax(0,1fr)}}
+
+/* all work */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:44px 0 36px;background:var(--panel);padding:5px;border-radius:999px;width:fit-content;max-width:100%}
+.tabs button{border:0;background:transparent;color:#d2d2d7;font:500 14px Geist,sans-serif;padding:0 16px;min-height:40px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected=true]{background:#f5f5f7;color:#1d1d1f}
+@media(max-width:600px){.tabs{border-radius:20px}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:var(--panel);border-radius:20px;padding:26px 24px;display:flex;flex-direction:column;gap:10px;animation:in .5s ease both}
+.card h3{font-size:19px;letter-spacing:-.01em;line-height:1.2}
+.card p{margin:0;font-size:15px;color:#a1a1a6;flex:1}
+.card small{font-size:13px;color:var(--mute)}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.more{margin-top:40px;font-size:16px;color:var(--mute)}
+
+/* skills */
+.specs{margin-top:64px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:64px}
+.spec{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:20px;padding:22px 0;border-top:1px solid #d2d2d7}
+.spec h3{font-size:17px;letter-spacing:0;line-height:1.4}
+.spec p{margin:0;font-size:16px;color:#424245}
+@media(max-width:860px){.specs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.spec{grid-template-columns:minmax(0,1fr);gap:6px}}
+
+/* story */
+.story-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:start;margin-top:64px}
+.portrait{border-radius:24px;overflow:hidden;position:sticky;top:84px;aspect-ratio:4/5}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:60% 35%}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:16px;padding:22px 0;border-top:1px solid var(--line)}
+.tl time{font-weight:600;color:var(--blue);font-size:16px;white-space:nowrap}
+.tl h3{font-size:19px;letter-spacing:-.01em;line-height:1.25}
+.tl p{margin:6px 0 0;font-size:15px;color:var(--mute)}
+.certs{margin-top:44px}
+.certs h3{font-size:19px;margin-bottom:14px}
+.certs ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.certs li{background:var(--panel);border-radius:999px;padding:8px 14px;font-size:13px;color:#d2d2d7}
+@media(max-width:860px){.story-grid{grid-template-columns:minmax(0,1fr)}.portrait{position:relative;top:0;max-height:70vh}}
+
+/* contact */
+.finale{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden}
+.finale>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.finale::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.7) 45%,rgba(0,0,0,.15) 100%),linear-gradient(0deg,#000 0%,rgba(0,0,0,0) 40%);z-index:1}
+.finale .wrap{position:relative;z-index:2;width:100%;padding-bottom:12vh;padding-top:20vh}
+.finale h2{max-width:9em}
+.finale .lede{color:#d2d2d7;margin-top:22px}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+.contact-card{display:flex;align-items:center;gap:16px;margin-top:48px}
+.contact-card img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 25%}
+.contact-card div{font-size:15px;color:#d2d2d7;line-height:1.45}
+.contact-card b{color:#fff;display:block}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:13px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:600px){.finale::before{background:linear-gradient(0deg,#000 15%,rgba(0,0,0,.55) 60%,rgba(0,0,0,.25))}}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .name h1 span{opacity:1;transform:none}
+  .statement p span{opacity:1}
+  .hero{height:auto}.hero .stage{position:relative}.reveal-line{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="me" href="#top">Aditya Parit</a>
+    <div class="links">
+      <a href="#work">Work</a><a href="#ai">AI</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#story">Story</a>
+    </div>
+    <a class="pill" href="#contact">Contact</a>
+  </div>
+</nav>
+
+<main id="top">
+<section class="hero" id="hero" aria-label="Introduction">
+  <div class="stage">
+    <div class="frame" id="frame"><img src="img/hero.webp" alt="Aditya Parit in a navy blazer, looking out of a large window" fetchpriority="high"></div>
+    <div class="name"><h1><span>Aditya</span> <span>Parit</span></h1></div>
+    <div class="reveal-line"><p>Software that leaves the laptop and reaches real people.</p><small>Software developer · Python, Java, full-stack and AI · Kolhapur, India</small></div>
+    <div class="cue" aria-hidden="true">Scroll</div>
+  </div>
+</section>
+
+<section class="statement wrap" aria-label="Summary">
+  <p id="words">I'm a computer science graduate who builds the whole thing: the backend, the interface, the model, and the server it runs on. Then I ship it.</p>
+  <div class="facts">
+    <div><strong>40+</strong>projects on GitHub</div>
+    <div><strong>8.14</strong>CGPA, B.Tech (Hons.) AI &amp; ML</div>
+    <div><strong>1</strong>portal live for a government office</div>
+    <div><strong>2</strong>industry trainings, Marvellous Infosystems</div>
+  </div>
+</section>
+
+<section class="light band" id="work" aria-labelledby="portal-h">
+  <div class="wrap">
+    <p class="kicker">In production</p>
+    <h2 id="portal-h">A government office, now online.</h2>
+    <div class="portal-grid">
+      <div>
+        <p class="lede">The <b>Agriculture Department Citizen Service Portal</b> gives farmers around Kolhapur digital access to the District Superintendent Agriculture Office, in English and Marathi.</p>
+        <ul>
+          <li>Complaint registration and tracking, with automatic email updates at every status change</li>
+          <li>Scheme information, office notices, FAQs and contact services for rural users</li>
+          <li>Admin dashboard to manage complaints, update statuses and publish notices</li>
+          <li>Secure authentication, rate limiting and document uploads</li>
+          <li>Deployed on AWS EC2 behind Nginx, served by Gunicorn</li>
+        </ul>
+        <p class="stack-line">Python · Flask · PostgreSQL · SQLite · HTML, CSS, JavaScript · AWS EC2 · Nginx · Gunicorn</p>
+      </div>
+      <div>
+        <div class="browser" id="portal">
+          <div class="bar"><i></i><i></i><i></i><span class="url">Citizen Service Portal · District Superintendent Agriculture Office, Kolhapur</span></div>
+          <div class="pbody">
+            <div class="phead">
+              <h4 data-en="Track your complaint" data-mr="तुमची तक्रार पहा">Track your complaint</h4>
+              <div class="seg" role="group" aria-label="Language"><button type="button" aria-pressed="true" data-l="en">English</button><button type="button" aria-pressed="false" data-l="mr">मराठी</button></div>
+            </div>
+            <div class="ticket">
+              <div class="meta"><span data-en="Complaint #2026-0418" data-mr="तक्रार क्र. २०२६-०४१८">Complaint #2026-0418</span><span data-en="Updated today" data-mr="आज अद्ययावत">Updated today</span></div>
+              <p data-en="Delay in seed subsidy disbursement" data-mr="बियाणे अनुदान वितरणात विलंब">Delay in seed subsidy disbursement</p>
+              <div class="steps" id="steps">
+                <div class="on" data-en="Registered" data-mr="नोंदणी">Registered</div>
+                <div data-en="In review" data-mr="तपासणी">In review</div>
+                <div data-en="Resolved" data-mr="निकाली">Resolved</div>
+              </div>
+            </div>
+            <div class="minirow">
+              <span data-en="Schemes" data-mr="योजना">Schemes</span><span data-en="Notices" data-mr="सूचना">Notices</span><span data-en="FAQs" data-mr="प्रश्नोत्तरे">FAQs</span>
+            </div>
+          </div>
+        </div>
+        <p class="note">Illustration of the complaint flow. Try the language switch.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dark band" id="ai" aria-labelledby="ai-h">
+  <div class="wrap">
+    <p class="kicker">Generative AI</p>
+    <h2 id="ai-h">AI that runs on your own machine.</h2>
+    <p class="lede" style="margin-top:22px">My LLM projects run on <b>Llama 3 through Ollama</b>, locally. No paid APIs, and the documents and code never leave the computer.</p>
+    <div class="pipe" aria-label="How the document question answering system works">
+      <div><b>PDF</b><span>Upload a document</span></div>
+      <div><b>Chunk</b><span>PyPDF2 splits the text</span></div>
+      <div><b>Embed</b><span>Sentence Transformers</span></div>
+      <div><b>Search</b><span>FAISS finds the closest passages</span></div>
+      <div><b>Generate</b><span>Llama 3 via Ollama</span></div>
+      <div><b>Answer</b><span>Grounded in your file</span></div>
+    </div>
+    <p class="pipe-cap">How the Intelligent Document Question Answering system works.</p>
+    <div class="trio">
+      <article><h3>Dronacharya</h3><p>A coding revision platform. It reads every program from my training batches and uses a local LLM to write a fresh problem statement and list the concepts each one covers.</p><span class="tag">Python · Streamlit · SQLite · Ollama</span></article>
+      <article><h3>Document Q&amp;A</h3><p>Ask questions about any PDF and get answers drawn from its own text, through retrieval-augmented generation.</p><span class="tag">FAISS · Sentence Transformers · Llama 3</span></article>
+      <article><h3>SmartHire</h3><p>A mock interview agent that asks technical questions, scores the answers and writes a detailed feedback report.</p><span class="tag">LLMs · Ollama · Streamlit · prompt engineering</span></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="projects" aria-labelledby="proj-h" style="padding-top:40px">
+  <div class="wrap">
+    <p class="kicker" style="color:var(--blue)">All work</p>
+    <h2 id="proj-h">Forty projects, five disciplines.</h2>
+    <div class="tabs" role="tablist" aria-label="Project categories" id="tabs"></div>
+    <div class="grid" id="grid" role="tabpanel" aria-live="polite"></div>
+    <p class="more">Code for each is on <a href="https://github.com/Adityaparit02">GitHub</a>.</p>
+  </div>
+</section>
+
+<section class="light band" id="skills" aria-labelledby="skills-h">
+  <div class="wrap">
+    <p class="kicker">Skills</p>
+    <h2 id="skills-h">From kernel to cloud.</h2>
+    <div class="specs" id="specs"></div>
+  </div>
+</section>
+
+<section class="band" id="story" aria-labelledby="story-h">
+  <div class="wrap">
+    <p class="kicker" style="color:var(--blue)">Story</p>
+    <h2 id="story-h">Kolhapur first. Then everywhere.</h2>
+    <div class="story-grid">
+      <div class="portrait"><img src="img/about.webp" alt="Aditya Parit outdoors in a navy blazer and sunglasses, smiling" loading="lazy"></div>
+      <div>
+        <ol class="tl" id="tl"></ol>
+        <div class="certs"><h3>Certifications</h3><ul id="certs"></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="finale" id="contact" aria-labelledby="contact-h">
+  <img src="img/lounge.webp" alt="Aditya Parit seated in an armchair beside a floor lamp" loading="lazy">
+  <div class="wrap">
+    <h2 id="contact-h">Let's build something that ships.</h2>
+    <p class="lede">Open to <b>Software Developer, Python, Full Stack, Backend and AI/ML Engineer</b> roles in India and abroad, and ready to relocate.</p>
+    <div class="actions">
+      <a class="pill" href="mailto:paritaditya1234@gmail.com">Email me</a>
+      <a class="pill ghost" href="https://www.linkedin.com/in/aditya-parit-3702a4232/">LinkedIn</a>
+      <a class="pill ghost" href="https://github.com/Adityaparit02">GitHub</a>
+    </div>
+    <div class="contact-card">
+      <img src="img/avatar.webp" alt="" loading="lazy">
+      <div><b>Aditya Namdeo Parit</b>paritaditya1234@gmail.com<br>English, Marathi, Hindi</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Aditya Parit</span><span>Built with HTML, CSS and JavaScript</span></div></footer>
+
+<script>
+{
+const P={
+ "Full-stack":[
+  ["Gene Chain Vault","A blockchain vault where people control who can see their genomic data. Researchers request access; every grant and revoke is recorded on-chain.","Solidity · smart contracts · JavaScript"],
+  ["Agricultural Advisory System","Crop and farming recommendations by location and crop type. Led a five-person team and gathered requirements from local farmers.","Node.js · PostgreSQL · JavaScript"],
+  ["Illegal Waste Reporting","Citizens report illegal dumping in Kolhapur with photos and GPS location; municipal authorities are alerted automatically.","Node.js · PostgreSQL · JavaScript"],
+  ["Mental Health Assessment","A 30-question self-check for students and staff, with automatic scoring and gentle, specific guidance.","HTML · CSS · JavaScript"],
+  ["EduTrack","Backend for student records and classroom operations, with RESTful CRUD APIs.","Java · Spring Boot · MongoDB"]],
+ "Automation":[
+  ["Assignment Tracker","Watches Gmail for new assignments and submissions, tracks deadlines and emails HTML progress reports.","Gmail API · OAuth 2.0 · SQLite · Tkinter · Rich"],
+  ["GitaVerse","Emails a Bhagavad Gita verse every day to subscribers, running on GitHub Actions cron so no computer has to stay on.","Python · SMTP · GitHub Actions"],
+  ["Marvellous Data Shield","Incremental backups that use MD5 checksums to find new and changed files, on a schedule.","hashlib · shutil · schedule"],
+  ["Platform Surveillance","Logs CPU, memory, disk, network and process activity in real time for system administrators.","psutil · schedule"],
+  ["Duplicate File Cleaner","Finds and removes duplicate files by checksum, then emails a timestamped log of every run.","hashlib · smtplib"],
+  ["Process Logger","Records running processes (PID, user, memory) into timestamped logs at user-set intervals.","psutil · schedule"]],
+ "Deep learning":[
+  ["Real-Time Emotion Detection","Classifies five facial expressions from a live webcam feed with a CNN and OpenCV face detection.","TensorFlow · Keras · OpenCV"],
+  ["Real-Time Image Classification","Webcam object recognition with a CNN, trained with augmentation for better accuracy.","TensorFlow · Keras · OpenCV"],
+  ["Stock Price Forecasting","An LSTM trained on Reliance Industries history, evaluated with RMSE and MAE.","LSTM · Pandas · Scikit-learn"],
+  ["Surface Crack Detection","A CNN that flags cracks in industrial surface images for automated defect checks.","CNN · OpenCV"],
+  ["Text Sentiment Analysis","An LSTM network that labels reviews and posts positive, negative or neutral, using Word2Vec and GloVe.","RNN · LSTM · NLTK"]],
+ "Machine learning":[
+  ["Loan Default Prediction","Random Forest and Gradient Boosting for repayment risk.","Scikit-learn"],
+  ["Breast Cancer Detection","Logistic Regression and SVM classifiers.","Scikit-learn"],
+  ["Customer Segmentation","K-Means clustering for targeted marketing.","Scikit-learn"],
+  ["Movie Recommendation Engine","Clustering and similarity-based recommendations.","Pandas · Scikit-learn"],
+  ["House Price Prediction","Regression across many property features.","Scikit-learn"],
+  ["And eight more","Diabetes detection, Titanic survival, ad clicks, ensemble sentiment, Wine and Iris, head–brain analysis, an end-to-end ML pipeline and EDA reporting.","Pandas · Seaborn · Scikit-learn"]],
+ "Systems":[
+  ["Concurrent FTP Server","Serves many clients at once over TCP sockets with POSIX threads.","C · TCP/IP · pthreads"],
+  ["Customized Virtual File System","Linux-like file operations through a custom shell, built on an inode structure.","C · OS internals"],
+  ["Kernel Interface Utility Suite","Process and resource monitors that read the /proc file system.","C · Linux"],
+  ["Process Memory Inspector","Maps and visualizes the virtual memory segments of running processes.","C · memory management"],
+  ["File Packer and Unpacker","Archives files with encryption and preserved metadata, behind a Swing interface.","Java · Swing · cryptography"],
+  ["Chat Messenger","Real-time client-server chat over TCP with timestamped logs.","Java · sockets"],
+  ["Generalized Data Structures Library","Reusable linear and non-linear data structures with C++ templates.","C++ · templates"]]
+};
+const S=[
+ ["Languages","Python, Java, C, C++, JavaScript, SQL, Kotlin, C#, PHP, Solidity"],
+ ["Backend","Spring Boot, Hibernate/JPA, REST APIs, microservices, Flask, Node.js, Express"],
+ ["Frontend & mobile","HTML5, CSS3, JavaScript, responsive design, Streamlit, Android Studio"],
+ ["Machine learning","Regression, classification, clustering, ensembles, recommendation systems, ML pipelines"],
+ ["Deep learning","ANN, CNN, RNN, LSTM, TensorFlow, Keras, computer vision, NLP"],
+ ["Generative AI","LLMs, RAG, prompt engineering, AI agents, Ollama, Llama 3, Hugging Face, FAISS, embeddings"],
+ ["Automation","Gmail API, SMTP, scheduling, cron, logging, backup and file monitoring, RPA"],
+ ["Cloud & DevOps","AWS EC2, Nginx, Gunicorn, GitHub Actions, CI/CD, secrets management"],
+ ["Systems","Linux system programming, TCP/IP, sockets, POSIX threads, process and memory management"],
+ ["Databases","PostgreSQL, MySQL, MongoDB, SQLite, Oracle PL/SQL, SQL Server"],
+ ["Security","OAuth 2.0, secure authentication, rate limiting, hashing, blockchain, smart contracts"],
+ ["Data & BI","Pandas, NumPy, EDA, Matplotlib, Seaborn, Power BI, DAX, Advanced Excel"]
+];
+const T=[
+ ["2020","Head Boy, Shantiniketan School","Finished SSC (CBSE) with 85.4% while leading the student body. Also rose to Corporal in the NCC Junior Division."],
+ ["2022","Higher secondary, Pune","Completed HSC (CBSE) at Glory English Medium School."],
+ ["2022–26","B.Tech, KIT's College of Engineering","Computer Science and Engineering with Honours in AI & ML and a Cyber Security specialisation. CGPA 8.14."],
+ ["Training","Marvellous Infosystems","Java full stack and system programming, then Python, data science, deep learning and generative AI. Thirty-plus hands-on projects."],
+ ["2026","First production deployment","Shipped the bilingual citizen service portal for the District Superintendent Agriculture Office, Kolhapur, on AWS."],
+ ["Next","Your team","Looking for a place to build software people rely on, in India or abroad."]
+];
+const C=["Machine Learning with Python · Great Learning","Android Developer · AICTE & Google","Zero Trust Cloud Security · AICTE & Zscaler","Intelligent Automation · AICTE & Blue Prism","PostgreSQL · IIT Bombay","HTML and C · IIT Bombay","Blender · IIT Bombay","Advanced Excel · iraedu.tech"];
+
+const tabs=document.getElementById('tabs'),grid=document.getElementById('grid');
+const keys=Object.keys(P);
+tabs.innerHTML=keys.map((k,i)=>`<button role="tab" id="t${i}" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${k}</button>`).join('');
+function show(i){
+  [...tabs.children].forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
+  grid.setAttribute('aria-labelledby','t'+i);
+  grid.innerHTML=P[keys[i]].map(([n,d,s],j)=>`<article class="card" style="animation-delay:${j*50}ms"><h3>${n}</h3><p>${d}</p><small>${s}</small></article>`).join('');
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show([...tabs.children].indexOf(b))});
+tabs.addEventListener('keydown',e=>{const i=[...tabs.children].indexOf(document.activeElement);if(i<0)return;let n=i;if(e.key==='ArrowRight')n=(i+1)%keys.length;else if(e.key==='ArrowLeft')n=(i-1+keys.length)%keys.length;else return;show(n);tabs.children[n].focus()});
+show(0);
+
+document.getElementById('specs').innerHTML=S.map(([h,p])=>`<div class="spec"><h3>${h}</h3><p>${p}</p></div>`).join('');
+document.getElementById('tl').innerHTML=T.map(([y,h,p])=>`<li><time>${y}</time><div><h3>${h}</h3><p>${p}</p></div></li>`).join('');
+document.getElementById('certs').innerHTML=C.map(c=>`<li>${c}</li>`).join('');
+
+/* portal: language switch + status animation */
+const portal=document.getElementById('portal');
+portal.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
+  const l=b.dataset.l;
+  portal.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  portal.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset[l]);
+  portal.lang=l==='mr'?'mr':'en';
+}));
+const steps=document.getElementById('steps');
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){steps.style.setProperty('--prog','68%');steps.children[1].classList.add('on');io.disconnect()}})},{threshold:.6});
+io.observe(steps);
+
+/* statement: words light up as they cross the viewport */
+const wordsEl=document.getElementById('words');
+wordsEl.innerHTML=wordsEl.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');
+const spans=[...wordsEl.children];
+
+/* hero: framed portrait opens to full screen */
+const hero=document.getElementById('hero'),stage=hero.querySelector('.stage');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lerp=(a,b,t)=>a+(b-a)*t, clamp=(v)=>Math.max(0,Math.min(1,v));
+let ticking=false;
+function frame(){
+  ticking=false;
+  const vw=innerWidth,vh=innerHeight;
+  if(!reduce){
+    const p=clamp(-hero.getBoundingClientRect().top/(hero.offsetHeight-vh));
+    const e=1-Math.pow(1-clamp(p/.7),3);
+    const w0=Math.min(vw*(vw<700?.78:.4),vh*.74*.75), h0=vh*(vw<700?.62:.74);
+    stage.style.setProperty('--w',lerp(w0,vw,e)+'px');
+    stage.style.setProperty('--h',lerp(h0,vh,e)+'px');
+    stage.style.setProperty('--r',lerp(28,0,e)+'px');
+    stage.style.setProperty('--ty',lerp(-46,-50,e)+'%');
+    stage.style.setProperty('--s',lerp(1.08,1,e));
+    stage.style.setProperty('--dim',lerp(0,.45,clamp((p-.45)/.35)));
+    stage.style.setProperty('--no',1-clamp(p/.35));
+    stage.style.setProperty('--ny',(-p*120)+'px');
+    stage.style.setProperty('--to',clamp((p-.55)/.3));
+  }
+  const mid=vh*.62;
+  spans.forEach(s=>{const r=s.getBoundingClientRect();s.style.opacity=reduce?1:(r.top<mid?1:.18)});
+}
+function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',onScroll);
+frame();
+}
+</script>
+</body>
+</html>
