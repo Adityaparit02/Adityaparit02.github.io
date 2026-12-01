@@ -425,6 +425,9 @@ html:not(.motion) .caret{display:none}
 @media(max-width:700px){.scene.left::before{background:linear-gradient(0deg,#000 12%,rgba(0,0,0,.6) 55%,rgba(0,0,0,.2) 80%,#000 100%)}}
 #storyScene>img{object-position:62% 30%}
 #contact>img{object-position:50% 38%}
+/* contact: photo sits right of the text on desktop, as a top band on phones, so text never covers the face */
+@media(min-width:701px){#contact>img{left:36%;width:64%;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 32%);mask-image:linear-gradient(90deg,transparent 0%,#000 32%)}}
+@media(max-width:700px){#contact{display:block;min-height:0}#contact>img{top:-4svh;height:72svh;object-position:46% 28%}#contact::before{inset:0 0 auto 0;height:82svh;background:linear-gradient(180deg,#000 0%,rgba(0,0,0,0) 12%,rgba(0,0,0,0) 46%,rgba(0,0,0,.8) 70%,#000 86%)}#contact .wrap{padding-top:56svh;padding-bottom:12vh}}
 
 /* story timeline */
 .tl-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,88px);margin-top:8px}
