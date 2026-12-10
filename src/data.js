@@ -199,12 +199,14 @@ const projects = [
   ].map(([id, title, text, algos, glyph]) => ({ id, cat: 'ml', title, kind: 'Machine learning case study', glyph, stack: ML_STACK.concat(algos), points: [text, ML_NOTE] })),
 
   /* ---------- Java, backend and systems (9) ---------- */
-  { id: 'edutrack', cat: 'systems', lang: 'Java', title: 'EduTrack', kind: 'Classroom and student management portal',
-    stack: ['Java', 'Spring Boot', 'MongoDB', 'REST APIs'],
+  { id: 'marvellous-portal', cat: 'systems', lang: 'Java', title: 'Marvellous Full Stack Portal', kind: 'Batch and student management portal',
+    stack: ['Java', 'Spring Boot', 'MongoDB', 'REST APIs', 'JavaScript', 'HTML5', 'CSS3', 'GitHub Actions'], also: ['Unit Testing'],
     points: [
-      'Developed backend services for managing student records and classroom and batch operations.',
-      'Implemented RESTful CRUD APIs with MongoDB (NoSQL) integration for persistent data management.',
-      'Designed a modular backend architecture for scalability and maintainability.'
+      'Built a full-stack portal with Spring Boot and MongoDB for managing training batches and students, exposing 19 REST endpoints across batches, students and health checks.',
+      'Implemented seat-limited enrolment that links students to batches, with search, filters, sorting, dashboard statistics and CSV export.',
+      'Added service-layer validation and a global exception handler that returns one consistent JSON error format.',
+      'Designed a responsive single-page dashboard in HTML, CSS and JavaScript with card and table views, modals and dark mode.',
+      'Wrote 16 JUnit 5 and Mockito unit tests for the service layer and a GitHub Actions workflow that builds and tests every push.'
     ] },
   { id: 'file-packer', cat: 'systems', lang: 'Java', title: 'File Packer and Unpacker with Encryption', kind: 'Java application',
     stack: ['Java', 'Java Swing', 'Cryptography'],

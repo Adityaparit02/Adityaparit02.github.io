@@ -80,7 +80,7 @@ const short = {
   'stock-lstm': 'An LSTM trained on Reliance Industries price history, checked with RMSE and MAE.',
   'crack-detection': 'A binary CNN classifier that flags cracks in industrial surface images.',
   'text-sentiment': 'An LSTM that labels reviews and posts positive, negative or neutral.',
-  edutrack: 'Backend services and RESTful CRUD APIs for student records and batches.',
+  'marvellous-portal': 'Spring Boot and MongoDB portal: batches, students, seat-limited enrolment and a live dashboard.',
   'file-packer': 'Packs and unpacks files with encryption and preserved metadata, behind a Swing UI.',
   'chat-messenger': 'Real-time client-server chat over TCP with timestamped logs.',
   'study-tracker': 'A console study-activity tracker with CSV export.',
@@ -243,6 +243,19 @@ document.addEventListener('click', e => {
 /* ------------------------------------------------------------------ project dialog */
 const dlg = $('#pd'), panel = $('#pdPanel');
 let origin = null, pushed = false, closing = false;
+/* Repository for each project (Machine learning case studies share one repo) */
+const REPOS = {
+  'gene-chain-vault': 'gene-chain-vault', 'agri-advisory': 'agricultural-advisory-system',
+  'waste-reporting': 'illegal-waste-reporting-system', 'mental-health': 'mental-health-assessment',
+  'assignment-tracker': 'assignment-tracker', gitaverse: 'GitaVerse', 'data-shield': 'marvellous-data-shield',
+  'platform-surveillance': 'platform-surveillance-system', 'duplicate-cleaner': 'duplicate-file-cleaner',
+  dronacharya: 'dronacharya-revisionai', 'doc-qa': 'intelligent-document-qa', emotion: 'realtime-emotion-detection',
+  'image-classification': 'realtime-image-classification', 'stock-lstm': 'financial-time-series-forecasting-lstm',
+  'crack-detection': 'surface-crack-detection-cnn', 'text-sentiment': 'lstm-sentiment-analysis',
+  'chat-messenger': 'java-socket-chat-messenger', 'marvellous-portal': 'marvellous-fullstack-portal',
+};
+const DEMOS = { 'mental-health': 'https://adityaparit02.github.io/mental-health-assessment/' };
+const repoUrl = p => REPOS[p.id] ? `${GH}/${REPOS[p.id]}` : p.cat === 'ml' ? `${GH}/ml-case-studies` : GH;
 function fillDialog(p) {
   $('#pdCat').textContent = cats[p.cat] + (p.lead ? ', team lead' : '');
   $('#pdTitle').textContent = p.title;
@@ -251,7 +264,8 @@ function fillDialog(p) {
   $('#pdStack').innerHTML = p.stack.map(s => { const r = resolve(s); return r.length ? `<li><button type="button" class="chip" data-jump="${esc(r[0])}">${esc(s)}</button></li>` : `<li><span class="chip static">${esc(s)}</span></li>`; }).join('');
   $('#pdFoot').innerHTML = (p.live
     ? '<span class="badge dark"><i></i>Live in production</span><p class="caption">The code is private because the portal runs for a government office.</p>'
-    : `<a class="pill magnetic" href="${GH}" rel="noopener">View on GitHub</a>`)
+    : `<a class="pill magnetic" href="${repoUrl(p)}" target="_blank" rel="noopener">${repoUrl(p) === GH ? 'View GitHub profile' : 'View code on GitHub'}</a>`
+      + (DEMOS[p.id] ? `<a class="pill magnetic" href="${DEMOS[p.id]}" target="_blank" rel="noopener">Try live demo</a>` : ''))
     + `<button type="button" class="btn-line dark-btn" data-showskills="${p.id}">Show its skills</button>`;
 }
 function openProject(id, from, fromPop) {
