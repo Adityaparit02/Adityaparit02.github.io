@@ -169,6 +169,7 @@ const T = [
   ['2022', 'Higher secondary, Pune', 'Completed HSC (CBSE) at Glory English Medium School.'],
   ['2026', "B.Tech, KIT's College of Engineering", 'Computer Science and Engineering with Honours in AI & ML and a Cyber Security specialisation. CGPA 8.14.'],
   ['Training', 'Marvellous Infosystems', 'Java full stack and system programming (9 projects), then Python, data science, deep learning and generative AI (20+ projects).'],
+  ['Teaching', 'Trainer, Aptech Solutions', '40+ hours of lectures in C, Java, Python and generative AI, plus soft skills, at colleges in and around Kolhapur.'],
   ['Live', 'First production deployment', 'Shipped the bilingual citizen service portal for the District Superintendent Agriculture Office, Kolhapur, on AWS EC2.'],
   ['Next', 'Your team', 'Looking for a Software Developer, Python, Full Stack, Backend or AI/ML Engineer role.']
 ];
@@ -384,6 +385,48 @@ const whenVisible = (el, on, off, threshold = 0.15) => {
   whenVisible($('#portalDemo'), () => { visible = true; play(); }, () => { visible = false; stop(); }, 0.3);
 })();
 
+/* ------------------------------------------------------------------ teaching: a lecture that runs itself */
+(() => {
+  const LESSONS = [
+    ['C', 'From the ground up', 'Variables, loops, functions and how memory works.', 'A pointer holds an address, not a value.', ['int marks = 85;', 'int *p = &marks;', 'printf("%d", *p);', 'prints 85']],
+    ['Java', 'Thinking in objects', 'Classes, objects and the ideas behind OOP.', 'A class is the plan. An object is what you build from it.', ['class Student {', '  String name;', '  void greet() { … }', '}', 'new Student().greet();']],
+    ['Python', 'Less code, more ideas', 'Data types, loops, functions, lists and dictionaries.', 'Name an idea once, then use it everywhere.', ['marks = [72, 85, 91]', 'def average(m):', '    return sum(m) / len(m)', 'average(marks)', '82.67']],
+    ['Generative AI and LLMs', 'Predicting the next word', 'What large language models are, and how to prompt them.', 'The model picks the most likely next word, again and again.', ['prompt: "The sky is"', 'blue    ████████████', 'clear   █████', 'falling █', 'The sky is blue']],
+    ['RAG', 'Give the model your notes', 'Retrieval-augmented generation, one step at a time.', 'Look it up first. Then answer.', ['question: ask about your PDF', 'search: find the closest chunks', 'context: hand them to the model', 'answer: grounded in the document']]
+  ];
+  const syl = $('#syl'), slide = $('#slide'), term = $('#slideT'), seats = $('#seats'), toggle = $('#teachToggle');
+  syl.innerHTML = LESSONS.map(([t, , d], i) => `<li><button type="button" data-l="${i}"><b>${t}</b><span>${d}</span></button></li>`).join('');
+  const items = $$('button', syl), ROWS = 5, COLS = 14;
+  seats.innerHTML = Array.from({ length: ROWS }, (_, r) => `<div>${Array.from({ length: COLS }, (_, c) => `<i style="--d:${r * 150 + Math.abs(c - (COLS - 1) / 2) * 34}ms"></i>`).join('')}</div>`).join('');
+  let n = 0, timer = null, late = [], visible = false, userPaused = false;
+  const show = (k, still) => {
+    n = k; late.forEach(clearTimeout); late = [];
+    items.forEach((b, i) => { b.classList.toggle('on', i === k); i === k ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); });
+    const swap = () => {
+      const [, h, , d, lines] = LESSONS[k];
+      $('#slideH').textContent = h; $('#slideP').textContent = d;
+      term.innerHTML = lines.map((l, i) => `<div${i === lines.length - 1 ? ' class="ok"' : ''}>${esc(l)}</div>`).join('');
+      slide.classList.remove('out');
+      [...term.children].forEach((l, i) => still ? l.classList.add('shown') : late.push(setTimeout(() => l.classList.add('shown'), 350 + i * 420)));
+      if (still) seats.classList.add('lit'); else late.push(setTimeout(() => seats.classList.add('lit'), 700));
+    };
+    if (still) { swap(); return; }
+    slide.classList.add('out'); seats.classList.remove('lit'); late.push(setTimeout(swap, 280));
+  };
+  const next = () => { show((n + 1) % LESSONS.length); timer = setTimeout(next, 5600); };
+  const stop = () => { clearTimeout(timer); timer = null; };
+  const play = () => { if (!timer && visible && !userPaused) timer = setTimeout(next, 5600); };
+  show(0, true);
+  syl.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; stop(); show(+b.dataset.l, reduce); if (!reduce) play(); });
+  if (reduce) { toggle.hidden = true; return; }
+  toggle.addEventListener('click', () => {
+    userPaused = !userPaused; toggle.setAttribute('aria-pressed', userPaused); toggle.textContent = userPaused ? 'Play' : 'Pause';
+    userPaused ? stop() : play();
+  });
+  let started = false;
+  whenVisible($('#room'), () => { visible = true; if (!started) { started = true; show(0); } play(); }, () => { visible = false; stop(); }, 0.3);
+})();
+
 /* ------------------------------------------------------------------ deep learning demos */
 const demos = [];
 function svgEl(viewBox, inner) { const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', viewBox); s.setAttribute('preserveAspectRatio', 'xMidYMid meet'); s.innerHTML = inner; return s; }
@@ -508,7 +551,7 @@ $('#copy').addEventListener('click', async e => { const b = e.currentTarget; try
 /* ------------------------------------------------------------------ active nav link */
 const navLinks = $$('#navlinks a'), navMap = {}; navLinks.forEach(a => { navMap[a.getAttribute('href').slice(1)] = a; });
 const no = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; navLinks.forEach(a => a.classList.remove('active')); const id = e.target.id === 'storyScene' ? 'story' : e.target.id; navMap[id] && navMap[id].classList.add('active'); }), { rootMargin: '-45% 0px -50% 0px' });
-['work', 'ai', 'projects', 'skills', 'storyScene', 'contact'].forEach(id => no.observe(document.getElementById(id)));
+['work', 'ai', 'projects', 'skills', 'teaching', 'storyScene', 'contact'].forEach(id => no.observe(document.getElementById(id)));
 
 /* ------------------------------------------------------------------ scroll-linked basics (work with or without GSAP) */
 const wordsEl = $('#words'); wordsEl.innerHTML = wordsEl.textContent.split(' ').map(w => `<span>${w}</span>`).join(' ');
@@ -826,6 +869,9 @@ reveal('#dlGrid .dtile', '#dlGrid', { y: 70 });
 reveal('#bento .btile', '#bento', { y: 70 });
 reveal('#mlGrid .mtile', '#mlGrid', { y: 40, stagger: { each: .04, grid: 'auto', from: 'start' } });
 $$('.sys-col').forEach(c => reveal($$('.tcard, h3', c), c, { y: 60 }));
+reveal('#teaching .lede', '#teaching .lede');
+reveal('#teaching .fact, #syl li', '.teach-grid', { y: 30 });
+gsap.fromTo('#room', { '--rx': '18deg', '--sc': .9 }, { '--rx': '0deg', '--sc': 1, ease: 'none', scrollTrigger: { trigger: '#room', start: 'top bottom', end: 'top 30%', scrub: true } });
 reveal('.tl li', '.tl', { y: 30, stagger: .1 });
 reveal('.side h3, .side li', '.side', { y: 20, stagger: .03 });
 reveal('#contact .lede, #contact .actions, #contact .contact-card', '#contact .actions', { y: 30 });
