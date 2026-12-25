@@ -88,7 +88,7 @@ const short = {
   cvfs: 'Linux-like file operations through a custom shell, on an inode structure.',
   'kernel-utils': 'Process and resource monitors that read the /proc file system.',
   'memory-inspector': 'Maps and visualises the virtual memory segments of running processes.',
-  'ds-library': 'Reusable linear and non-linear data structures with C++ templates.'
+  'ds-library': 'Generic linked lists, stack and queue in one C++ template library.'
 };
 const tcard = p => `<button type="button" class="tcard" ${openAttrs(p)}><span class="kind">${esc(p.kind)}</span><h3>${esc(p.title)}</h3><p>${esc(short[p.id] || p.points[0])}</p><span class="tagline">${esc(stackLine(p))}</span></button>`;
 $('#trio').innerHTML = projects.filter(p => p.cat === 'genai').map(tcard).join('');
@@ -253,6 +253,7 @@ const REPOS = {
   'image-classification': 'realtime-image-classification', 'stock-lstm': 'financial-time-series-forecasting-lstm',
   'crack-detection': 'surface-crack-detection-cnn', 'text-sentiment': 'lstm-sentiment-analysis',
   'chat-messenger': 'java-socket-chat-messenger', 'marvellous-portal': 'marvellous-fullstack-portal',
+  'ds-library': 'generalized-data-structures-library',
 };
 const DEMOS = { 'mental-health': 'https://adityaparit02.github.io/mental-health-assessment/' };
 const repoUrl = p => REPOS[p.id] ? `${GH}/${REPOS[p.id]}` : p.cat === 'ml' ? `${GH}/ml-case-studies` : GH;

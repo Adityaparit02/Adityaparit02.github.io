@@ -238,9 +238,13 @@ const projects = [
   { id: 'memory-inspector', cat: 'systems', lang: 'C', title: 'Marvellous Process Memory Inspector', kind: 'System programming',
     stack: ['C', 'Memory Management'],
     points: ['Analyzed the virtual memory layout of running processes and visualized their memory segments.'] },
-  { id: 'ds-library', cat: 'systems', lang: 'C++', title: 'Generalized Data Structures Library', kind: 'C++',
+  { id: 'ds-library', cat: 'systems', lang: 'C++', title: 'Generalized Data Structures Library', kind: 'C++ template library',
     stack: ['C++', 'Templates', 'Generic Programming'], also: ['DSA'],
-    points: ['Developed reusable implementations of linear and non-linear data structures using C++ templates.'] }
+    points: [
+      'Built a single-file generic C++ library of linear data structures: singly and doubly linear linked lists, singly and doubly circular linked lists, a stack and a queue.',
+      'Used class templates so every structure works with any data type, with SNode and DNode template structures for singly and doubly linked nodes.',
+      'Added destructors that free every node, and tested each class with 60,000 random operations under AddressSanitizer.'
+    ] }
 ];
 
 /* Skills, ordered from the lowest layer to the highest. "Short|Full name" when the résumé uses a long form. */
