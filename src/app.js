@@ -169,7 +169,7 @@ const T = [
   ['2022', 'Higher secondary, Pune', 'Completed HSC (CBSE) at Glory English Medium School.'],
   ['2026', "B.Tech, KIT's College of Engineering", 'Computer Science and Engineering with Honours in AI & ML and a Cyber Security specialisation. CGPA 8.14.'],
   ['Training', 'Marvellous Infosystems', 'Java full stack and system programming (9 projects), then Python, data science, deep learning and generative AI (20+ projects).'],
-  ['Teaching', 'Trainer, Aptech Solutions', '40+ hours of lectures in C, Java, Python and generative AI, plus soft skills, at colleges in and around Kolhapur.'],
+  ['Teaching', 'Guest lecturer, Aptech Solutions', 'June 2025 to June 2026: 40+ hours of lectures in C, Java, Python and generative AI, plus soft skills, at colleges in and around Kolhapur.'],
   ['Live', 'First production deployment', 'Shipped the bilingual citizen service portal for the District Superintendent Agriculture Office, Kolhapur, on AWS EC2.'],
   ['Next', 'Your team', 'Looking for a Software Developer, Python, Full Stack, Backend or AI/ML Engineer role.']
 ];
